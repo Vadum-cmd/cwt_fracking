@@ -1,0 +1,135 @@
+.main-page {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.main-page h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.drop-zone {
+  border: 2px dashed #007acc;
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.drop-zone:hover, .drop-zone.dragging {
+  background: rgba(0, 122, 204, 0.08);
+  border-color: #1a9fe8;
+}
+
+.drop-zone.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.drop-icon { font-size: 40px; }
+
+.drop-text { color: #aaa; font-size: 15px; }
+
+.drop-text .link { color: #007acc; text-decoration: underline; }
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #007acc;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-banner {
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid #dc3545;
+  color: #f08090;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+
+.file-list-section { margin-top: 32px; }
+
+.section-title {
+  font-size: 18px;
+  margin-top: 40px;
+  margin-bottom: 4px;
+}
+
+.file-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.file-list-header h2 { font-size: 16px; margin: 0; }
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1e2e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-name { font-weight: 500; font-size: 14px; }
+
+.file-meta { color: #888; font-size: 12px; }
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-icon:hover { color: #dc3545; background: rgba(220,53,69,0.1); }
+
+.btn-danger {
+  background: rgba(220,53,69,0.15);
+  border: 1px solid #dc3545;
+  color: #f08090;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.btn-danger:hover { background: rgba(220,53,69,0.3); }

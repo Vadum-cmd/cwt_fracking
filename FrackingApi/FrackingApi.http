@@ -1,0 +1,6 @@
+@FrackingApi_HostAddress = http://localhost:5240
+
+GET {{FrackingApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
