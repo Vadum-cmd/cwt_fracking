@@ -24,9 +24,6 @@ export default function Navbar() {
         <NavLink to="/breakdown" className={({ isActive }) => isActive ? 'active' : ''}>
           Тріщини+
         </NavLink>
-        <NavLink to="/depth-shifting" className={({ isActive }) => isActive ? 'active' : ''}>
-          Зсув глибин
-        </NavLink>
         {/* <NavLink to="/formation-picking" className={({ isActive }) => isActive ? 'active' : ''}>
           Кореляція пластів
         </NavLink> */}

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace FrackingApi.Services;
@@ -47,10 +47,6 @@ public class BreakdownDetectorAdvancedService
         public double[] SlurryRate = [];
         public double?[] Permeability = [];
         public double?[] PermeabilitySmoothed = [];
-        public double[] DvTimes = [];
-        public double[] DvPressure = [];
-        public double[] DvInput = [];
-        public double[] DvOutput = [];
         public List<BreakdownPhase> Phases = [];
         public List<BreakdownEvent> Breakdowns = [];
     }
@@ -307,64 +303,34 @@ public class BreakdownDetectorAdvancedService
         BdInfo? cur = null;
         int fpp = phases["start_fluid_pumping"], endI = phases["end"];
 
-        if (p.UsePermeabilityModel)
+        int endSearch = endI - p.PermDerivativeAvgInterval;
+        for (int i = fpp; i < endSearch; i++)
         {
-            int endSearch = endI - p.PermDerivativeAvgInterval;
-            for (int i = fpp; i < endSearch; i++)
+            double pdAvg = 0; int c2 = 0;
+            for (int j = i; j < Math.Min(n - 1, i + p.PermDerivativeAvgInterval); j++)
+                if (Math.Abs(ta[j + 1] - ta[j]) >= 1e-6)
+                { pdAvg += (permSm[j + 1] - permSm[j]) / (ta[j + 1] - ta[j]); c2++; }
+            if (c2 > 0) pdAvg /= c2;
+            if (double.IsNaN(pdAvg)) pdAvg = 0;
+
+            (double srd, double tpd) = DerAvg(ta, sra, tpa, i, p.RatePressDerAvgInterval, n);
+            (double avSr, double avTp) = ValAvg(ta, sra, tpa, i, p.RatePressAvgInterval, n);
+
+            if (cur == null)
             {
-                double pdAvg = 0; int c2 = 0;
-                for (int j = i; j < Math.Min(n - 1, i + p.PermDerivativeAvgInterval); j++)
-                    if (Math.Abs(ta[j + 1] - ta[j]) >= 1e-6)
-                    { pdAvg += (permSm[j + 1] - permSm[j]) / (ta[j + 1] - ta[j]); c2++; }
-                if (c2 > 0) pdAvg /= c2;
-                if (double.IsNaN(pdAvg)) pdAvg = 0;
-
-                (double srd, double tpd) = DerAvg(ta, sra, tpa, i, p.RatePressDerAvgInterval, n);
-                (double avSr, double avTp) = ValAvg(ta, sra, tpa, i, p.RatePressAvgInterval, n);
-
-                if (cur == null)
-                {
-                    bool open = pdAvg > p.PermDerivativeThreshold;
-                    if (open && p.ApplyFilters) open = !Filtered(srd, tpd, avSr, avTp, p);
-                    if (open) cur = new BdInfo(i, ta[i]);
-                }
-                else
-                {
-                    bool close = i >= endSearch - 1 || pdAvg <= p.PermDerivativeThreshold;
-                    if (!close && p.ApplyFilters) close = Filtered(srd, tpd, avSr, avTp, p);
-                    if (close)
-                    {
-                        var ev = MakeEvent(cur, i, ta[i], dvO, step, n);
-                        AddOrJoin(evts, ev, ta, p.MaxTimeoutBetweenBreakdowns);
-                        cur = null;
-                    }
-                }
+                bool open = pdAvg > p.PermDerivativeThreshold;
+                if (open && p.ApplyFilters) open = !Filtered(srd, tpd, avSr, avTp, p);
+                if (open) cur = new BdInfo(i, ta[i]);
             }
-        }
-        else
-        {
-            int s0 = fpp / step, e0 = endI / step - step;
-            for (int i = s0; i < e0 && i < dvO.Length; i++)
+            else
             {
-                int ji = Math.Min(i * step, n - 1);
-                (double srd, double tpd) = DerAvg(ta, sra, tpa, ji, p.RatePressDerAvgInterval, n);
-                (double avSr, double avTp) = ValAvg(ta, sra, tpa, ji, p.RatePressAvgInterval, n);
-
-                if (cur == null)
+                bool close = i >= endSearch - 1 || pdAvg <= p.PermDerivativeThreshold;
+                if (!close && p.ApplyFilters) close = Filtered(srd, tpd, avSr, avTp, p);
+                if (close)
                 {
-                    bool open = dvO[i] > p.OutputVolumeBreakdownThreshold && !Filtered(srd, tpd, avSr, avTp, p);
-                    if (open) cur = new BdInfo(ji, ta[ji]);
-                }
-                else
-                {
-                    bool close = i >= e0 - 1 || dvO[i] <= p.OutputVolumeBreakdownThreshold || Filtered(srd, tpd, avSr, avTp, p);
-                    if (close)
-                    {
-                        int ri = Math.Min(i * step, n - 1);
-                        var ev = MakeEvent(cur, ri, ta[ri], dvO, step, n);
-                        AddOrJoin(evts, ev, ta, p.MaxTimeoutBetweenBreakdowns);
-                        cur = null;
-                    }
+                    var ev = MakeEvent(cur, i, ta[i], dvO, step, n);
+                    AddOrJoin(evts, ev, ta, p.MaxTimeoutBetweenBreakdowns);
+                    cur = null;
                 }
             }
         }
@@ -394,7 +360,6 @@ public class BreakdownDetectorAdvancedService
             SlurryRate = sra,
             Permeability = perm.Select(v => double.IsNaN(v) ? (double?)null : v).ToArray(),
             PermeabilitySmoothed = permSm.Select(v => double.IsNaN(v) ? (double?)null : v).ToArray(),
-            DvTimes = dvT, DvPressure = dvP, DvInput = dvI, DvOutput = dvO,
             Phases = phases.Where(kv => kv.Value >= 0)
                            .Select(kv => new BreakdownPhase(kv.Key, ta[kv.Value], kv.Value)).ToList(),
             Breakdowns = finalEvts

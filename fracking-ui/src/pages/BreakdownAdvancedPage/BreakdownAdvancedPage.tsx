@@ -129,24 +129,6 @@ export default function BreakdownAdvancedPage() {
     { name: 'Проникність', data: data.permeabilitySmoothed.map((v) => v ?? null) as number[] },
   ] : [];
 
-  const dvOptions: ApexOptions | null = data && data.deltaVTimes.length > 0 ? {
-    chart: { type: 'line', height: '100%', toolbar: { show: false }, animations: { enabled: false }, background: '#0d0d1a' },
-    theme: { mode: 'dark' },
-    stroke: { curve: 'smooth', width: 2 },
-    xaxis: { categories: data.deltaVTimes.map((t) => t.toFixed(1)), tickAmount: 8, labels: { rotate: -30, style: { fontSize: '10px', colors: '#aaa' } } },
-    yaxis: { labels: { formatter: (v: number) => parseFloat(v.toPrecision(4)).toString(), style: { colors: '#aaa' } } },
-    colors: ['#dc3545', '#17a2b8', '#f0a500'],
-    tooltip: { shared: true, intersect: false },
-    legend: { position: 'top', labels: { colors: '#ccc' } },
-    grid: { borderColor: '#333' },
-  } : null;
-
-  const dvSeries = data ? [
-    { name: 'ΔV тиск', data: data.deltaVPressure },
-    { name: 'ΔV вхід', data: data.deltaVInput },
-    { name: 'ΔV вихід', data: data.deltaVOutput },
-  ] : [];
-
   if (loadedFiles.length === 0) {
     return (
       <div className="bda-page empty-state">
@@ -181,9 +163,7 @@ export default function BreakdownAdvancedPage() {
           <div className="param-grid">
             <NumField label="Інтервал avg SlurRate (с)" value={params.averageIntervalSlurryRate!} onChange={(v) => setParam('averageIntervalSlurryRate', v)} />
             <NumField label="Інтервал avg TrPress (с)" value={params.averageIntervalTreatingPressure!} onChange={(v) => setParam('averageIntervalTreatingPressure', v)} />
-            <NumField label="Крок сканування об'ємів" value={params.volumeLeapsScanInterval!} onChange={(v) => setParam('volumeLeapsScanInterval', v)} />
             <NumField label="Коеф. об'єму свердловини" value={params.wellBoreVolumeCoefficient!} onChange={(v) => setParam('wellBoreVolumeCoefficient', v)} step={0.1} />
-            <NumField label="Поріг dV виходу" value={params.outputVolumeBreakdownThreshold!} onChange={(v) => setParam('outputVolumeBreakdownThreshold', v)} step={0.0001} />
             <NumField label="Макс. пауза між тріщинами (с)" value={params.maxTimeoutBetweenBreakdowns!} onChange={(v) => setParam('maxTimeoutBetweenBreakdowns', v)} />
             <NumField label="Інтервал похідної швидкості (с)" value={params.rateAndPressureDerAverageInterval!} onChange={(v) => setParam('rateAndPressureDerAverageInterval', v)} />
             <NumField label="Поріг похідної SlurRate" value={params.slurRateDerThreshold!} onChange={(v) => setParam('slurRateDerThreshold', v)} step={0.001} />
@@ -195,10 +175,6 @@ export default function BreakdownAdvancedPage() {
             <NumField label="Поріг проникн. похідна" value={params.permeabilityDerivativeThreshold!} onChange={(v) => setParam('permeabilityDerivativeThreshold', v)} step={0.001} />
           </div>
           <div className="check-row">
-            <label className="param-item">
-              <input type="checkbox" checked={params.usePermeabilityModel} onChange={(e) => setParam('usePermeabilityModel', e.target.checked)} />
-              <span>Модель проникності</span>
-            </label>
             <label className="param-item">
               <input type="checkbox" checked={params.applyFilters} onChange={(e) => setParam('applyFilters', e.target.checked)} />
               <span>Застосувати фільтри</span>
@@ -232,12 +208,6 @@ export default function BreakdownAdvancedPage() {
               <div className="chart-title">Тиск / Витрата / Проникність</div>
               <div className="chart-wrap">
                 <ReactApexChart options={mainOptions!} series={mainSeries} type="line" height="100%" />
-              </div>
-            </div>
-            <div className="chart-block chart-block-small">
-              <div className="chart-title">Дельта-об'єми</div>
-              <div className="chart-wrap-small">
-                {dvOptions && <ReactApexChart options={dvOptions} series={dvSeries} type="line" height="100%" />}
               </div>
             </div>
             {showLog && (

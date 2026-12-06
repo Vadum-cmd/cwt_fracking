@@ -73,10 +73,6 @@ public class BreakdownAdvancedController : ControllerBase
                 SlurryRate = result.SlurryRate.Where((_, i) => i % skip == 0).ToList(),
                 Permeability = result.Permeability.Where((_, i) => i % skip == 0).ToList(),
                 PermeabilitySmoothed = result.PermeabilitySmoothed.Where((_, i) => i % skip == 0).ToList(),
-                DeltaVTimes = result.DvTimes.ToList(),
-                DeltaVPressure = result.DvPressure.ToList(),
-                DeltaVInput = result.DvInput.ToList(),
-                DeltaVOutput = result.DvOutput.ToList(),
                 Phases = result.Phases.Select(ph => new BreakdownPhaseDto(ph.Name, ph.Time, ph.Index)).ToList(),
                 Breakdowns = result.Breakdowns.Select(b => new BreakdownEventDto(
                     b.StartIndex, b.EndIndex, b.StartTime, b.EndTime,
