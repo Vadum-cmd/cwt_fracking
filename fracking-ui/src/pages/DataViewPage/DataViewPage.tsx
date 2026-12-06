@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSessionStore } from '../../store/sessionStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useT } from '../../i18n/translations';
 import { getData, getGammaData } from '../../api/dataApi';
 import type { WellDataRecordDto, DataResponse, GammaDataResponse } from '../../types';
 import './DataViewPage.css';
@@ -32,8 +34,10 @@ const PAGE_SIZE = 100;
 
 export default function DataViewPage() {
   const loadedFiles = useSessionStore((s) => s.loadedFiles);
+  const lang = useLanguageStore((s) => s.lang);
+  const t = useT(lang).data;
   const gammaFiles = useSessionStore((s) => s.gammaFiles);
-  const [tab, setTab] = useState<'well' | 'gamma'>('well');
+  const [tab] = useState<'well' | 'gamma'>('well');
   const [selectedFile, setSelectedFile] = useState('');
   const [selectedGammaFile, setSelectedGammaFile] = useState('');
   const [data, setData] = useState<DataResponse | null>(null);
@@ -77,7 +81,7 @@ export default function DataViewPage() {
   if (loadedFiles.length === 0 && gammaFiles.length === 0) {
     return (
       <div className="data-page empty-state">
-        <p>Файли не завантажені. Перейдіть на <a href="/">Головну</a> для завантаження.</p>
+        <p>{t.empty} <a href="/">{t.homeLink}</a>.</p>
       </div>
     );
   }
@@ -85,30 +89,11 @@ export default function DataViewPage() {
   return (
     <div className="data-page">
       <div className="data-header">
-        <div className="tab-switcher">
-          <button className={tab === 'well' ? 'tab active' : 'tab'} onClick={() => setTab('well')}>
-            Дані свердловини
-          </button>
-          <button className={tab === 'gamma' ? 'tab active' : 'tab'} onClick={() => setTab('gamma')}>
-            Гамма-каротаж
-          </button>
-        </div>
         <div className="controls">
-          {tab === 'well' ? (
-            <>
-              <select value={selectedFile} onChange={(e) => { setSelectedFile(e.target.value); setPage(1); }} className="file-select">
-                {loadedFiles.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
-              </select>
-              {data && <span className="record-count">{data.totalRecords.toLocaleString()} записів</span>}
-            </>
-          ) : (
-            <>
-              <select value={selectedGammaFile} onChange={(e) => { setSelectedGammaFile(e.target.value); setGammaPage(1); }} className="file-select">
-                {gammaFiles.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
-              </select>
-              {gammaData && <span className="record-count">{gammaData.totalRecords.toLocaleString()} записів</span>}
-            </>
-          )}
+          <select value={selectedFile} onChange={(e) => { setSelectedFile(e.target.value); setPage(1); }} className="file-select">
+            {loadedFiles.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
+          </select>
+          {data && <span className="record-count">{data.totalRecords.toLocaleString()} {t.records}</span>}
         </div>
       </div>
 

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import ReactApexChart from 'react-apexcharts';
 import type { ApexOptions } from 'apexcharts';
 import { useSessionStore } from '../../store/sessionStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useT } from '../../i18n/translations';
 import { getGraphData } from '../../api/graphApi';
 import type { GraphResponse } from '../../types';
 import './GraphPage.css';
@@ -23,6 +25,8 @@ const COLORS = [
 
 export default function GraphPage() {
   const loadedFiles = useSessionStore((s) => s.loadedFiles);
+  const lang = useLanguageStore((s) => s.lang);
+  const t = useT(lang).graph;
   const [selectedFile, setSelectedFile] = useState('');
   const [selectedParams, setSelectedParams] = useState<string[]>(['TrPress', 'SlurRate']);
   const [showFractures, setShowFractures] = useState(true);
@@ -61,9 +65,9 @@ export default function GraphPage() {
       height: '100%',
       toolbar: { show: true, tools: { download: true, zoom: true, pan: true, reset: true } },
       animations: { enabled: false },
-      background: '#0d0d1a',
+      background: '#ffffff',
     },
-    theme: { mode: 'dark' },
+    theme: { mode: 'light' },
     stroke: { curve: 'smooth', width: 2 },
     xaxis: {
       categories: data.times,
@@ -109,7 +113,7 @@ export default function GraphPage() {
     <div className="graph-page">
       <div className="graph-sidebar">
         <div className="sidebar-section">
-          <label className="sidebar-label">Файл</label>
+          <label className="sidebar-label">{t.fileLabel}</label>
           <select value={selectedFile} onChange={(e) => setSelectedFile(e.target.value)} className="select">
             {loadedFiles.map((f) => (
               <option key={f.name} value={f.name}>{f.name}</option>
@@ -119,10 +123,10 @@ export default function GraphPage() {
 
         <div className="sidebar-section">
           <div className="sidebar-label-row">
-            <label className="sidebar-label">Параметри</label>
+            <label className="sidebar-label">{t.paramsLabel}</label>
             <div className="param-btns">
-              <button onClick={selectAll}>Всі</button>
-              <button onClick={clearAll}>Очистити</button>
+              <button onClick={selectAll}>{t.all}</button>
+              <button onClick={clearAll}>{t.clear}</button>
             </div>
           </div>
           <div className="param-list">
@@ -148,17 +152,17 @@ export default function GraphPage() {
               checked={showFractures}
               onChange={(e) => setShowFractures(e.target.checked)}
             />
-            <span>Показати тріщини</span>
+            <span>{t.showFractures}</span>
           </label>
         </div>
 
         {data && (
           <div className="sidebar-section info-panel">
-            <div className="info-row"><span>Записів:</span><span>{data.dataInfo.recordCount.toLocaleString()}</span></div>
-            <div className="info-row"><span>Початок:</span><span>{data.dataInfo.startTime}</span></div>
-            <div className="info-row"><span>Кінець:</span><span>{data.dataInfo.endTime}</span></div>
-            <div className="info-row"><span>Тривалість:</span><span>{data.dataInfo.durationMinutes.toFixed(1)} хв</span></div>
-            <div className="info-row fractures"><span>Тріщин:</span><span>{data.dataInfo.fractureCount}</span></div>
+            <div className="info-row"><span>{t.records}</span><span>{data.dataInfo.recordCount.toLocaleString()}</span></div>
+            <div className="info-row"><span>{t.start}</span><span>{data.dataInfo.startTime}</span></div>
+            <div className="info-row"><span>{t.end}</span><span>{data.dataInfo.endTime}</span></div>
+            <div className="info-row"><span>{t.duration}</span><span>{data.dataInfo.durationMinutes.toFixed(1)} {t.min}</span></div>
+            <div className="info-row fractures"><span>{t.fractures}</span><span>{data.dataInfo.fractureCount}</span></div>
           </div>
         )}
       </div>
@@ -172,10 +176,11 @@ export default function GraphPage() {
             options={chartOptions}
             series={chartSeries}
             type="line"
+            width="100%"
             height="100%"
           />
         ) : (
-          <div className="empty-chart">Оберіть файл і хоча б один параметр</div>
+          <div className="empty-chart">{t.emptyChart}</div>
         )}
       </div>
     </div>

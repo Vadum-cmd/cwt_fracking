@@ -50,44 +50,9 @@ public class BreakdownAdvancedResponse
     public List<double> SlurryRate { get; set; } = new();
     public List<double?> Permeability { get; set; } = new();
     public List<double?> PermeabilitySmoothed { get; set; } = new();
-    public List<double> DeltaVTimes { get; set; } = new();
-    public List<double> DeltaVPressure { get; set; } = new();
-    public List<double> DeltaVInput { get; set; } = new();
-    public List<double> DeltaVOutput { get; set; } = new();
     public List<BreakdownPhaseDto> Phases { get; set; } = new();
     public List<BreakdownEventDto> Breakdowns { get; set; } = new();
     public string Log { get; set; } = "";
-}
-
-// ── Depth Shifting ──────────────────────────────────────────────────────────
-
-public class DepthShiftingRequest
-{
-    public string SourceFileName { get; set; } = "";
-    public string SourceParam { get; set; } = "TrPress";
-    public string TargetFileName { get; set; } = "";
-    public string TargetParam { get; set; } = "TrPress";
-    public double BetaMax { get; set; } = 50;
-    public double BetaDerivativeMax { get; set; } = 0.5;
-    public int BetaLocalHalfIntervalCount { get; set; } = 3;
-    public int BetaValueStepCount { get; set; } = 5;
-    public double BetaStep { get; set; } = 100;
-    public int BetaStepCount { get; set; } = 1;
-    public bool IsReverse { get; set; } = false;
-    public int MaxPoints { get; set; } = 300;
-}
-
-public class DepthShiftingResponse
-{
-    public List<double> SourceX { get; set; } = new();
-    public List<double> SourceY { get; set; } = new();
-    public List<double> TargetX { get; set; } = new();
-    public List<double> TargetY { get; set; } = new();
-    public List<double> ShiftedX { get; set; } = new();
-    public List<double> BetaX { get; set; } = new();
-    public List<double> BetaY { get; set; } = new();
-    public List<double> BetaDerivativeX { get; set; } = new();
-    public List<double> BetaDerivativeY { get; set; } = new();
 }
 
 // ── Formation Picking ───────────────────────────────────────────────────────

@@ -153,35 +153,6 @@ export interface BreakdownAdvancedResponse {
   log: string;
 }
 
-// ── Depth Shifting ───────────────────────────────────────────────────────────
-
-export interface DepthShiftingRequest {
-  sourceFileName: string;
-  sourceParam?: string;
-  targetFileName: string;
-  targetParam?: string;
-  betaMax?: number;
-  betaDerivativeMax?: number;
-  betaLocalHalfIntervalCount?: number;
-  betaValueStepCount?: number;
-  betaStep?: number;
-  betaStepCount?: number;
-  isReverse?: boolean;
-  maxPoints?: number;
-}
-
-export interface DepthShiftingResponse {
-  sourceX: number[];
-  sourceY: number[];
-  targetX: number[];
-  targetY: number[];
-  shiftedX: number[];
-  betaX: number[];
-  betaY: number[];
-  betaDerivativeX: number[];
-  betaDerivativeY: number[];
-}
-
 export interface GammaRayFileInfo {
   name: string;
   recordCount: number;
