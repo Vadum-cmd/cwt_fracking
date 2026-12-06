@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import ReactApexChart from 'react-apexcharts';
 import type { ApexOptions } from 'apexcharts';
 import { useSessionStore } from '../../store/sessionStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useT } from '../../i18n/translations';
 import { analyzeBreakdownAdvanced } from '../../api/breakdownAdvancedApi';
 import type { BreakdownAdvancedResponse, BreakdownAdvancedRequest } from '../../types';
 import './BreakdownAdvancedPage.css';
@@ -46,6 +48,8 @@ const PHASE_COLORS: Record<string, string> = {
 
 export default function BreakdownAdvancedPage() {
   const loadedFiles = useSessionStore((s) => s.loadedFiles);
+  const lang = useLanguageStore((s) => s.lang);
+  const t = useT(lang).breakdown;
   const [selectedFile, setSelectedFile] = useState('');
   const [params, setParams] = useState(DEFAULT_PARAMS);
   const [data, setData] = useState<BreakdownAdvancedResponse | null>(null);
@@ -105,10 +109,10 @@ export default function BreakdownAdvancedPage() {
     })) ?? [];
 
   const mainOptions: ApexOptions | null = data ? {
-    chart: { type: 'line', height: '100%', toolbar: { show: true }, animations: { enabled: false }, background: '#0d0d1a' },
-    theme: { mode: 'dark' },
+    chart: { type: 'line', height: '100%', toolbar: { show: true }, animations: { enabled: false }, background: '#ffffff' },
+    theme: { mode: 'light' },
     stroke: { curve: 'smooth', width: [2, 2, 2] },
-    xaxis: { categories: data.times.map((t) => t.toFixed(1)), tickAmount: 10, labels: { rotate: -30, style: { fontSize: '10px', colors: '#aaa' } } },
+    xaxis: { categories: data.times.map((t) => t.toFixed(1)), tickAmount: 10, labels: { rotate: -30, style: { fontSize: '10px', colors: '#333' } } },
     yaxis: [
       { seriesName: 'TrPress', labels: { formatter: (v: number) => parseFloat(v.toPrecision(4)).toString(), style: { colors: '#007acc' } }, title: { text: 'Тиск (PSI)', style: { color: '#007acc' } } },
       { seriesName: 'SlurRate', opposite: true, labels: { formatter: (v: number) => parseFloat(v.toPrecision(4)).toString(), style: { colors: '#28a745' } }, title: { text: 'Витрата (bpm)', style: { color: '#28a745' } } },
@@ -116,8 +120,8 @@ export default function BreakdownAdvancedPage() {
     ],
     colors: ['#007acc', '#28a745', '#f0a500'],
     tooltip: { shared: true, intersect: false },
-    legend: { position: 'top', labels: { colors: '#ccc' } },
-    grid: { borderColor: '#333' },
+    legend: { position: 'top', labels: { colors: '#333' } },
+    grid: { borderColor: '#d9d9d9' },
     annotations: {
       xaxis: [...phaseAnnotations, ...breakdownAnnotations],
     },
@@ -141,58 +145,57 @@ export default function BreakdownAdvancedPage() {
     <div className="bda-page">
       <div className="bda-sidebar">
         <div className="sidebar-section">
-          <label className="sidebar-label">Файл</label>
+          <label className="sidebar-label">{t.fileLabel}</label>
           <select value={selectedFile} onChange={(e) => setSelectedFile(e.target.value)} className="select">
             {loadedFiles.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
           </select>
         </div>
 
         <div className="sidebar-section">
-          <label className="sidebar-label">Параметри свердловини</label>
+          <label className="sidebar-label">{t.permeabilitySection}</label>
           <div className="param-grid">
-            <NumField label="Глибина перфорацій (ft)" value={params.perforationsDepth!} onChange={(v) => setParam('perforationsDepth', v)} />
-            <NumField label="Площа фільтрації (ft²)" value={params.filtrationArea!} onChange={(v) => setParam('filtrationArea', v)} />
-            <NumField label="Пл. тиск (PSI)" value={params.reservoirPressure!} onChange={(v) => setParam('reservoirPressure', v)} />
-            <NumField label="В'язкість рідини (cP)" value={params.fracturingFluidViscosity!} onChange={(v) => setParam('fracturingFluidViscosity', v)} />
-            <NumField label="Густина рідини (kg/m³)" value={params.fracturingFluidDensity!} onChange={(v) => setParam('fracturingFluidDensity', v)} />
+            <NumField label={t.perfDepth} value={params.perforationsDepth!} onChange={(v) => setParam('perforationsDepth', v)} />
+            <NumField label={t.filtArea} value={params.filtrationArea!} onChange={(v) => setParam('filtrationArea', v)} />
+            <NumField label={t.resPressure} value={params.reservoirPressure!} onChange={(v) => setParam('reservoirPressure', v)} />
+            <NumField label={t.viscosity} value={params.fracturingFluidViscosity!} onChange={(v) => setParam('fracturingFluidViscosity', v)} />
+            <NumField label={t.density} value={params.fracturingFluidDensity!} onChange={(v) => setParam('fracturingFluidDensity', v)} />
           </div>
         </div>
 
         <div className="sidebar-section">
-          <label className="sidebar-label">Алгоритм</label>
+          <label className="sidebar-label">{t.algorithmSection}</label>
           <div className="param-grid">
-            <NumField label="Інтервал avg SlurRate (с)" value={params.averageIntervalSlurryRate!} onChange={(v) => setParam('averageIntervalSlurryRate', v)} />
-            <NumField label="Інтервал avg TrPress (с)" value={params.averageIntervalTreatingPressure!} onChange={(v) => setParam('averageIntervalTreatingPressure', v)} />
-            <NumField label="Коеф. об'єму свердловини" value={params.wellBoreVolumeCoefficient!} onChange={(v) => setParam('wellBoreVolumeCoefficient', v)} step={0.1} />
-            <NumField label="Макс. пауза між тріщинами (с)" value={params.maxTimeoutBetweenBreakdowns!} onChange={(v) => setParam('maxTimeoutBetweenBreakdowns', v)} />
-            <NumField label="Інтервал похідної швидкості (с)" value={params.rateAndPressureDerAverageInterval!} onChange={(v) => setParam('rateAndPressureDerAverageInterval', v)} />
-            <NumField label="Поріг похідної SlurRate" value={params.slurRateDerThreshold!} onChange={(v) => setParam('slurRateDerThreshold', v)} step={0.001} />
-            <NumField label="Поріг похідної TrPress" value={params.treatingPressureDerThreshold!} onChange={(v) => setParam('treatingPressureDerThreshold', v)} step={0.1} />
-            <NumField label="Інтервал середнього значення (с)" value={params.rateAndPressureAverageInterval!} onChange={(v) => setParam('rateAndPressureAverageInterval', v)} />
-            <NumField label="Мін. сер. швидкість (bpm)" value={params.averageRateBreakdownFilterThreshold!} onChange={(v) => setParam('averageRateBreakdownFilterThreshold', v)} step={0.1} />
-            <NumField label="Мін. сер. тиск (PSI)" value={params.averagePressureBreakdownFilterThreshold!} onChange={(v) => setParam('averagePressureBreakdownFilterThreshold', v)} />
-            <NumField label="Поріг ємності тріщини" value={params.breakdownCapacityThreshold!} onChange={(v) => setParam('breakdownCapacityThreshold', v)} step={0.01} />
-            <NumField label="Поріг проникн. похідна" value={params.permeabilityDerivativeThreshold!} onChange={(v) => setParam('permeabilityDerivativeThreshold', v)} step={0.001} />
+            <NumField label={t.avgSlurInt} value={params.averageIntervalSlurryRate!} onChange={(v) => setParam('averageIntervalSlurryRate', v)} />
+            <NumField label={t.avgPressInt} value={params.averageIntervalTreatingPressure!} onChange={(v) => setParam('averageIntervalTreatingPressure', v)} />
+            <NumField label={t.wellBoreCoef} value={params.wellBoreVolumeCoefficient!} onChange={(v) => setParam('wellBoreVolumeCoefficient', v)} step={0.1} />
+            <NumField label={t.maxTimeout} value={params.maxTimeoutBetweenBreakdowns!} onChange={(v) => setParam('maxTimeoutBetweenBreakdowns', v)} />
+            <NumField label={t.rateDerInt} value={params.rateAndPressureDerAverageInterval!} onChange={(v) => setParam('rateAndPressureDerAverageInterval', v)} />
+            <NumField label={t.slurDerThresh} value={params.slurRateDerThreshold!} onChange={(v) => setParam('slurRateDerThreshold', v)} step={0.001} />
+            <NumField label={t.pressDerThresh} value={params.treatingPressureDerThreshold!} onChange={(v) => setParam('treatingPressureDerThreshold', v)} step={0.1} />
+            <NumField label={t.ratePressAvgInt} value={params.rateAndPressureAverageInterval!} onChange={(v) => setParam('rateAndPressureAverageInterval', v)} />
+            <NumField label={t.minAvgRate} value={params.averageRateBreakdownFilterThreshold!} onChange={(v) => setParam('averageRateBreakdownFilterThreshold', v)} step={0.1} />
+            <NumField label={t.minAvgPress} value={params.averagePressureBreakdownFilterThreshold!} onChange={(v) => setParam('averagePressureBreakdownFilterThreshold', v)} />
+            <NumField label={t.capThresh} value={params.breakdownCapacityThreshold!} onChange={(v) => setParam('breakdownCapacityThreshold', v)} step={0.01} />
+            <NumField label={t.permDerThresh} value={params.permeabilityDerivativeThreshold!} onChange={(v) => setParam('permeabilityDerivativeThreshold', v)} step={0.001} />
           </div>
           <div className="check-row">
             <label className="param-item">
               <input type="checkbox" checked={params.applyFilters} onChange={(e) => setParam('applyFilters', e.target.checked)} />
-              <span>Застосувати фільтри</span>
+              <span>{t.applyFilters}</span>
             </label>
           </div>
         </div>
 
         <button className="btn-primary" onClick={handleAnalyze} disabled={loading}>
-          {loading ? 'Аналіз...' : 'Аналізувати'}
+          {loading ? t.analyzing : t.analyze}
         </button>
 
         {data && (
           <div className="sidebar-section info-panel">
-            <div className="info-row"><span>Фаз:</span><span>{data.phases.length}</span></div>
-            <div className="info-row"><span>Тріщин:</span><span>{data.breakdowns.filter((b) => !b.isTooSmall).length}</span></div>
-            <div className="info-row"><span>Великих:</span><span>{data.breakdowns.filter((b) => b.isLarge).length}</span></div>
+            <div className="info-row"><span>{t.totalBreakdowns}:</span><span>{data.breakdowns.filter((b) => !b.isTooSmall).length}</span></div>
+            <div className="info-row"><span>{t.largeBreakdowns}:</span><span>{data.breakdowns.filter((b) => b.isLarge).length}</span></div>
             <button className="btn-log" onClick={() => setShowLog((v) => !v)}>
-              {showLog ? 'Сховати лог' : 'Показати лог'}
+              {showLog ? t.hideLog : t.showLog}
             </button>
           </div>
         )}
@@ -205,7 +208,7 @@ export default function BreakdownAdvancedPage() {
         ) : data ? (
           <>
             <div className="chart-block">
-              <div className="chart-title">Тиск / Витрата / Проникність</div>
+              <div className="chart-title">{t.chartTitle}</div>
               <div className="chart-wrap">
                 <ReactApexChart options={mainOptions!} series={mainSeries} type="line" height="100%" />
               </div>
@@ -217,7 +220,7 @@ export default function BreakdownAdvancedPage() {
             )}
           </>
         ) : (
-          <div className="empty-chart">Оберіть файл і натисніть «Аналізувати»</div>
+          <div className="empty-chart">{t.emptyChart}</div>
         )}
       </div>
     </div>

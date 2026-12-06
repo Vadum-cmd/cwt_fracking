@@ -110,48 +110,6 @@ namespace FrackingApi.Controllers
             return Ok(new { parameters = AllParameters.All });
         }
 
-        [HttpPost("upload-gamma")]
-        public async Task<ActionResult<UploadResponse>> UploadGamma(IList<IFormFile> files)
-        {
-            var sessionId = GetSessionId();
-            if (string.IsNullOrEmpty(sessionId))
-                return BadRequest("X-Session-Id header is required.");
-
-            var uploaded = new List<UploadedFileInfo>();
-            foreach (var formFile in files)
-            {
-                if (formFile.Length == 0) continue;
-                using var stream = formFile.OpenReadStream();
-                var records = await _extractor.ReadGammaRayFileAsync(stream);
-                var name = Path.GetFileNameWithoutExtension(formFile.FileName);
-                _session.AddGammaFile(sessionId, name, records);
-                uploaded.Add(new UploadedFileInfo(name, records.Count));
-            }
-            return Ok(new UploadResponse(sessionId, uploaded, _session.GetGammaFiles(sessionId).Count));
-        }
-
-        [HttpGet("gamma")]
-        public ActionResult GetGammaFiles()
-        {
-            var sessionId = GetSessionId();
-            if (string.IsNullOrEmpty(sessionId))
-                return BadRequest("X-Session-Id header is required.");
-
-            var files = _session.GetGammaFiles(sessionId);
-            var infos = files.Select(kvp => new { name = kvp.Key, recordCount = kvp.Value.Count }).ToList();
-            return Ok(new { files = infos });
-        }
-
-        [HttpDelete("gamma/{fileName}")]
-        public IActionResult DeleteGammaFile(string fileName)
-        {
-            var sessionId = GetSessionId();
-            if (string.IsNullOrEmpty(sessionId))
-                return BadRequest("X-Session-Id header is required.");
-            _session.RemoveGammaFile(sessionId, fileName);
-            return NoContent();
-        }
-
         [HttpPost("upload-raw")]
         public async Task<IActionResult> UploadRaw(IList<IFormFile> files)
         {

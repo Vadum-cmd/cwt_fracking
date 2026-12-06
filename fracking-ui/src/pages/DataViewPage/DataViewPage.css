@@ -1,59 +1,62 @@
-.data-page {
-  padding: 24px;
-  height: calc(100vh - 56px);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.dataview-page {
+  padding: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.data-header {
+.dataview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ece9d8;
+  padding: 8px 12px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+}
+
+.file-selector {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  flex-shrink: 0;
+  gap: 8px;
 }
 
-.data-header h1 { font-size: 20px; margin: 0; }
+.file-selector label {
+  color: #000000;
+  font-size: 12px;
+  font-weight: 600;
+}
 
-.tab-switcher {
+.file-selector select {
+  background: #ffffff;
+  color: #000000;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.stats-bar {
   display: flex;
-  gap: 4px;
+  gap: 14px;
+  font-size: 12px;
+  color: #333333;
 }
-
-.tab {
-  background: none;
-  border: 1px solid #444;
-  color: #aaa;
-  padding: 6px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.15s, color 0.15s;
-}
-
-.tab:hover { background: #1e1e2e; color: #eee; }
-.tab.active { background: #007acc; border-color: #007acc; color: #fff; }
-
-.controls { display: flex; align-items: center; gap: 12px; }
-
-.file-select {
-  background: #1e1e2e;
-  border: 1px solid #444;
-  color: #eee;
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-  min-width: 280px;
-}
-
-.record-count { color: #888; font-size: 13px; }
 
 .table-wrapper {
-  overflow: auto;
-  flex: 1;
-  border: 1px solid #333;
-  border-radius: 8px;
+  overflow-x: auto;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background: #ffffff;
 }
 
 .data-table {
@@ -63,93 +66,74 @@
 }
 
 .data-table th {
-  background: #1a1a2e;
-  color: #7ec8e3;
-  padding: 8px 10px;
-  text-align: right;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  border-bottom: 1px solid #333;
-}
-
-.data-table th:first-child,
-.data-table td:first-child {
+  background: #d4d0c8;
+  color: #000000;
+  padding: 6px 10px;
   text-align: left;
-  position: sticky;
-  left: 0;
-  background: #1e1e2e;
-  z-index: 2;
+  font-weight: 700;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  white-space: nowrap;
 }
-
-.data-table th:first-child { background: #1a1a2e; z-index: 3; }
 
 .data-table td {
-  padding: 6px 10px;
-  text-align: right;
-  border-bottom: 1px solid #222;
+  padding: 5px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  border-right: 1px solid #e8e8e8;
+  color: #000000;
   white-space: nowrap;
-  color: #ddd;
 }
 
-.data-table tr:hover td { background: rgba(255,255,255,0.04); }
+.data-table tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+.data-table tbody tr:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+.data-table tbody tr:hover td {
+  color: #ffffff;
+}
 
 .pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   margin-top: 12px;
-  flex-shrink: 0;
+  font-size: 12px;
+  color: #000000;
 }
 
 .pagination button {
-  background: #1e1e2e;
-  border: 1px solid #444;
-  color: #eee;
-  padding: 6px 12px;
-  border-radius: 6px;
+  background: #d4d0c8;
+  color: #000000;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  padding: 4px 12px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 12px;
+  font-family: inherit;
 }
 
-.pagination button:disabled { opacity: 0.4; cursor: default; }
-.pagination button:not(:disabled):hover { background: #2a2a3e; }
-
-.pagination span { color: #aaa; font-size: 13px; }
-
-.spinner-center {
-  display: flex;
-  justify-content: center;
-  padding: 60px;
-}
-
-.spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid rgba(255,255,255,0.1);
-  border-top-color: #007acc;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.error-banner {
-  background: rgba(220,53,69,0.15);
-  border: 1px solid #dc3545;
-  color: #f08090;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
+.pagination button:disabled {
+  color: #808080;
+  cursor: not-allowed;
 }
 
 .empty-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
+  text-align: center;
+  padding: 60px 24px;
+  color: #333333;
+  font-size: 13px;
 }
 
-.empty-state a { color: #007acc; }
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #333333;
+}

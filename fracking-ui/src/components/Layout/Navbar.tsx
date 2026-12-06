@@ -1,33 +1,39 @@
 import { NavLink } from 'react-router-dom';
 import { useSessionStore } from '../../store/sessionStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useT } from '../../i18n/translations';
 import './Navbar.css';
 
 export default function Navbar() {
   const fileCount = useSessionStore((s) => s.loadedFiles.length);
+  const { lang, toggleLang } = useLanguageStore();
+  const t = useT(lang).nav;
 
   return (
     <nav className="navbar">
-      <div className="navbar-brand">Fracking Аналізатор</div>
+      <div className="navbar-brand">{t.brand}</div>
       <div className="navbar-links">
         <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>
-          Головна {fileCount > 0 && <span className="badge">{fileCount}</span>}
+          {t.home} {fileCount > 0 && <span className="badge">{fileCount}</span>}
         </NavLink>
         <NavLink to="/data" className={({ isActive }) => isActive ? 'active' : ''}>
-          Дані
+          {t.data}
         </NavLink>
         <NavLink to="/graph" className={({ isActive }) => isActive ? 'active' : ''}>
-          Графіки
-        </NavLink>
-        <NavLink to="/compare" className={({ isActive }) => isActive ? 'active' : ''}>
-          Порівняння
+          {t.graph}
         </NavLink>
         <NavLink to="/breakdown" className={({ isActive }) => isActive ? 'active' : ''}>
-          Тріщини+
+          {t.breakdown}
         </NavLink>
-        {/* <NavLink to="/formation-picking" className={({ isActive }) => isActive ? 'active' : ''}>
-          Кореляція пластів
-        </NavLink> */}
       </div>
+      <button
+        type="button"
+        className="navbar-lang-btn"
+        onClick={toggleLang}
+        title={lang === 'uk' ? 'Switch to English' : 'Перемкнути на українську'}
+      >
+        {t.langBtn}
+      </button>
     </nav>
   );
 }

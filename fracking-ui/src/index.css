@@ -6,10 +6,10 @@
 
 html, body, #root {
   height: 100%;
-  background: #0d0d1a;
-  color: #e0e0e0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: #d4d0c8;
+  color: #000000;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  font-size: 13px;
 }
 
-a { color: #007acc; }
+a { color: #003399; }
