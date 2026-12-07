@@ -20,12 +20,12 @@ public class BreakdownAdvancedRequest
     public double OutputVolumeBreakdownThreshold { get; set; } = 0.001;
     public double MaxTimeoutBetweenBreakdowns { get; set; } = 15;
     public double RateAndPressureDerAverageInterval { get; set; } = 5;
-    public double SlurRateDerThreshold { get; set; } = 0.05;
-    public double TreatingPressureDerThreshold { get; set; } = 1;
+    public double SlurRateDerThreshold { get; set; } = 0.005;
+    public double TreatingPressureDerThreshold { get; set; } = 5;
     public double RateAndPressureAverageInterval { get; set; } = 5;
-    public double AverageRateBreakdownFilterThreshold { get; set; } = 10;
-    public double AveragePressureBreakdownFilterThreshold { get; set; } = 3000;
-    public double BreakdownCapacityThreshold { get; set; } = 0.2;
+    public double AverageRateBreakdownFilterThreshold { get; set; } = 3;
+    public double AveragePressureBreakdownFilterThreshold { get; set; } = 500;
+    public double BreakdownCapacityThreshold { get; set; } = 0.05;
     public double FppTimeInterval { get; set; } = 10;
     public double FppVolumePerSecondThreshold { get; set; } = 0.02;
     public double FppAveragePressureThreshold { get; set; } = 100;
@@ -38,7 +38,7 @@ public class BreakdownAdvancedRequest
     public double FracturingFluidDensity { get; set; } = 1020;
     public int IntervalAveragingPermeability { get; set; } = 20;
     public int PermeabilityDerivativeAveragingInterval { get; set; } = 10;
-    public double PermeabilityDerivativeThreshold { get; set; } = 0.02;
+    public double PermeabilityDerivativeThreshold { get; set; } = 0.002;
     public bool UsePermeabilityModel { get; set; } = true;
     public bool ApplyFilters { get; set; } = true;
 }

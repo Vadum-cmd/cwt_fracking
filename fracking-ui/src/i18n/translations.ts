@@ -10,6 +10,7 @@ export const translations = {
       compare: 'Порівняння',
       breakdown: 'Дарсі',
       wavelet: 'Вейвлет',
+      combined: 'Дарсі + DWT',
       langBtn: 'ENG',
     },
     main: {
@@ -135,6 +136,7 @@ export const translations = {
       compare: 'Compare',
       breakdown: 'Darcy',
       wavelet: 'Wavelet',
+      combined: 'Darcy + DWT',
       langBtn: 'УКР',
     },
     main: {
