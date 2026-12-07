@@ -25,6 +25,9 @@ export default function Navbar() {
         <NavLink to="/breakdown" className={({ isActive }) => isActive ? 'active' : ''}>
           {t.breakdown}
         </NavLink>
+        <NavLink to="/wavelet" className={({ isActive }) => isActive ? 'active' : ''}>
+          {t.wavelet}
+        </NavLink>
       </div>
       <button
         type="button"

@@ -1,0 +1,136 @@
+.wavelet-page {
+  display: flex;
+  height: calc(100vh - 40px);
+  overflow: hidden;
+  background: #d4d0c8;
+}
+
+.wavelet-sidebar {
+  width: 280px;
+  min-width: 240px;
+  background: #ece9d8;
+  border-right: 2px solid #808080;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wavelet-sidebar .sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wavelet-sidebar .sidebar-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.wavelet-sidebar select,
+.wavelet-sidebar input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.dwt-level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 6px;
+}
+
+.dwt-level-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #000000;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.dwt-level-item:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+.dwt-color-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #404040;
+  flex-shrink: 0;
+}
+
+.wavelet-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.wavelet-chart-wrap {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 8px;
+}
+
+.wavelet-anomalies {
+  max-height: 150px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 6px;
+}
+
+.wavelet-anomalies table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.wavelet-anomalies th {
+  background: #d4d0c8;
+  color: #000000;
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid #808080;
+}
+
+.wavelet-anomalies td {
+  padding: 3px 8px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #000000;
+}

@@ -9,6 +9,7 @@ export const translations = {
       graph: 'Графіки',
       compare: 'Порівняння',
       breakdown: 'Дарсі',
+      wavelet: 'Вейвлет',
       langBtn: 'ENG',
     },
     main: {
@@ -133,6 +134,7 @@ export const translations = {
       graph: 'Graphs',
       compare: 'Compare',
       breakdown: 'Darcy',
+      wavelet: 'Wavelet',
       langBtn: 'УКР',
     },
     main: {
